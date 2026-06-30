@@ -1,0 +1,21 @@
+[project]
+name = "portasplit-monitor"
+version = "0.1.0"
+description = "PoC monitor for Midea PortaSplit availability via cart-add checks."
+requires-python = ">=3.11"
+dependencies = [
+  "playwright>=1.45,<2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9"]
+
+[project.scripts]
+portasplit-monitor = "portasplit_monitor.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
